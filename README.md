@@ -1,3 +1,5 @@
+![foundation-model-factory](assets/banner.png)
+
 # foundation-model-factory
 
 Foundation model experimentation workspace: evaluation, inference, fine-tuning, and more. The current tutorials cover LLMs; benchmarks of tabular and time series foundation models are planned.
