@@ -1,6 +1,6 @@
 # Data
 
-Datasets used by the tutorials. Both subfolders are tracked but empty — the current tutorials all use inline example data, so nothing lives here yet.
+Datasets used by the tutorials. Both subfolders are tracked but empty — the current tutorials keep their example data inline or in their own folder, so nothing lives here yet.
 
 | Folder | Contents |
 |---|---|
