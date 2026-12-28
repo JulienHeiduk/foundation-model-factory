@@ -2102,6 +2102,10 @@ qlora = [
     { name = "transformers" },
     { name = "trl" },
 ]
+rag = [
+    { name = "numpy" },
+    { name = "sentence-transformers" },
+]
 ragas = [
     { name = "langchain-community" },
     { name = "ragas" },
@@ -2158,6 +2162,10 @@ qlora = [
     { name = "torch", specifier = ">=2.6" },
     { name = "transformers", specifier = ">=5.0" },
     { name = "trl", specifier = ">=1.0" },
+]
+rag = [
+    { name = "numpy", specifier = ">=2.0" },
+    { name = "sentence-transformers", specifier = ">=3.0" },
 ]
 ragas = [
     { name = "langchain-community", specifier = ">=0.3,<0.4" },

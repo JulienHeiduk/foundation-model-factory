@@ -17,6 +17,7 @@ uv sync
 
 # 3. Add the group for whichever tutorial you want
 uv sync --group langchain
+uv sync --group rag
 uv sync --group ragas
 uv sync --group deepeval
 uv sync --group lora
@@ -53,6 +54,7 @@ llm-factory/
 │   ├── langchain/
 │   ├── langgraph-memory/
 │   ├── pydantic/
+│   ├── rag/
 │   └── vllm/
 ├── deployment/           # Serving, APIs, containerization      (empty)
 ├── fine-tuning/          # Training models on new tasks
@@ -117,6 +119,18 @@ Build LLM applications with [LangChain](https://python.langchain.com/) and local
 ```bash
 uv sync --group langchain
 uv run python inference/langchain/scripts/langchain_tutorial.py
+```
+
+### RAG
+
+Build a retrieval-augmented generation system from scratch, with no framework and no vector database, and measure each part. Covers chunking, embeddings, BM25, hybrid search, reranking, cited answers, and refusing when the documents do not have the answer.
+
+- Notebook: [`inference/rag/notebooks/rag-tutorial.ipynb`](inference/rag/notebooks/rag-tutorial.ipynb)
+- Script: [`inference/rag/scripts/rag_tutorial.py`](inference/rag/scripts/rag_tutorial.py)
+
+```bash
+uv sync --group rag
+uv run python inference/rag/scripts/rag_tutorial.py
 ```
 
 ### LangGraph — Long-Term Agentic Memory
