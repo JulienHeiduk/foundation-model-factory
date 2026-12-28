@@ -1,6 +1,6 @@
-# llm-factory
+# foundation-model-factory
 
-LLM experimentation workspace: evaluation, deployment, quantization, and more.
+Foundation model experimentation workspace: evaluation, inference, fine-tuning, and more. The current tutorials cover LLMs; benchmarks of tabular and time series foundation models are planned.
 
 All experiments use **Qwen2.5-7B** served locally with [Ollama](https://ollama.com/) — no API key needed, fully offline.
 
@@ -44,7 +44,7 @@ uv run jupyter lab
 ## Structure
 
 ```
-llm-factory/
+foundation-model-factory/
 ├── pyproject.toml        # dependency groups, one per tutorial
 ├── uv.lock               # pinned, committed
 ├── evaluation/           # Benchmarks, metrics, model comparisons
