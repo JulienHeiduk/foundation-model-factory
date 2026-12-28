@@ -86,11 +86,34 @@ prompt-tuning = [
     { include-group = "qlora" },
 ]
 
+# Three time series foundation models, the classical baselines, and plots for the notebook.
+# Timestral is not on PyPI. TimesFM 3.0 weights are non-commercial, its code is Apache 2.0.
+time-series = [
+    "chronos-forecasting>=3.0",
+    "timesfm[torch]>=3.0.2",
+    "timestral",
+    "statsforecast>=2.0",
+    "matplotlib>=3.9",
+    "requests>=2.32",
+]
+
 [tool.uv]
 package = false                  # a workspace of tutorials, not an installable library
 default-groups = ["notebook"]
+# statsforecast still needs pandas 2, the other groups use pandas 3. Declaring the conflict
+# lets each side keep its own version; the price is one of these groups at a time.
+conflicts = [
+    [{ group = "time-series" }, { group = "ragas" }],
+    [{ group = "time-series" }, { group = "lora" }],
+    [{ group = "time-series" }, { group = "qlora" }],
+    [{ group = "time-series" }, { group = "prompt-tuning" }],
+]
 
 # vLLM is deliberately absent: it is Linux + NVIDIA only, so it cannot resolve or
 # install on this machine and would drag a CUDA dependency tree into the lockfile.
 # On a GPU box, install it into the same environment with:
 #     uv pip install vllm
+
+# Pinned to the commit the benchmark was run with
+[tool.uv.sources]
+timestral = { git = "https://github.com/mistralai/timestral.git", rev = "a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff" }
