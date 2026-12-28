@@ -2,9 +2,9 @@
 
 # foundation-model-factory
 
-Foundation model experimentation workspace: evaluation, inference, fine-tuning, and more. The current tutorials cover LLMs; benchmarks of tabular and time series foundation models are planned.
+Foundation model experimentation workspace: evaluation, inference, fine-tuning, and more. The tutorials cover LLMs, and a first benchmark covers time series foundation models. Tabular foundation models are planned.
 
-All experiments use **Qwen2.5-7B** served locally with [Ollama](https://ollama.com/) — no API key needed, fully offline.
+Everything runs on your own machine, with no API key. Most LLM tutorials use **Qwen2.5-7B** served by [Ollama](https://ollama.com/); the others load their models from HuggingFace.
 
 ## Setup
 
@@ -22,6 +22,7 @@ uv sync --group langchain
 uv sync --group rag
 uv sync --group ragas
 uv sync --group deepeval
+uv sync --group time-series
 uv sync --group lora
 uv sync --group qlora
 uv sync --group prompt-tuning
@@ -51,7 +52,8 @@ foundation-model-factory/
 ├── uv.lock               # pinned, committed
 ├── evaluation/           # Benchmarks, metrics, model comparisons
 │   ├── ragas/
-│   └── deepeval/
+│   ├── deepeval/
+│   └── time-series/
 ├── inference/            # Building with LLMs, inference optimization
 │   ├── langchain/
 │   ├── langgraph-memory/
@@ -81,7 +83,7 @@ Every folder has a `README.md`. Each tutorial is a folder holding its own notebo
 
 ## Evaluation
 
-Tutorials for evaluating RAG pipelines and LLM outputs using local models — see [`evaluation/`](evaluation/).
+Tutorials for evaluating RAG pipelines and LLM outputs using local models, and a benchmark of time series models — see [`evaluation/`](evaluation/).
 
 ### RAGAS
 
@@ -106,6 +108,20 @@ Evaluate LLM outputs with [DeepEval](https://github.com/confident-ai/deepeval). 
 uv sync --group deepeval
 uv run python evaluation/deepeval/scripts/deepeval_evaluation.py
 ```
+
+### Time Series Foundation Models
+
+Compare Timestral (Mistral), Chronos-3 (Amazon) and TimesFM 3.0 (Google) with classical forecasting methods, on December 2026 data published after their weights. Covers accuracy, uncertainty, speed, memory, history length, and forecasting series together.
+
+- Notebook: [`evaluation/time-series/notebooks/time-series-benchmark.ipynb`](evaluation/time-series/notebooks/time-series-benchmark.ipynb)
+- Script: [`evaluation/time-series/scripts/time_series_benchmark.py`](evaluation/time-series/scripts/time_series_benchmark.py)
+
+```bash
+uv sync --group time-series
+uv run python evaluation/time-series/scripts/time_series_benchmark.py
+```
+
+> Uses an NVIDIA GPU (~4 GB of free VRAM). The TimesFM 3.0 weights are for non-commercial use only. On Windows, follow the [benchmark README](evaluation/time-series/README.md#how-to-run) to use the GPU.
 
 ## Inference
 
